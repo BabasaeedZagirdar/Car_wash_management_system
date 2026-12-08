@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WashMyRide — Booking</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      :root {
+        --bg-0: #050a14;
+        --bg-1: #0a1222;
+        --panel: rgba(255, 255, 255, 0.06);
+        --panel-2: rgba(255, 255, 255, 0.075);
+        --stroke: rgba(255, 255, 255, 0.1);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.65);
+        --primary: #1e66ff;
+        --primary-2: #0f4fe6;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(1200px 600px at 50% 20%, rgba(30, 102, 255, 0.18), transparent 55%),
+          radial-gradient(900px 500px at 15% 85%, rgba(0, 255, 204, 0.08), transparent 55%),
+          radial-gradient(900px 500px at 85% 85%, rgba(255, 0, 153, 0.06), transparent 55%),
+          linear-gradient(180deg, var(--bg-1), var(--bg-0));
+      }
+
+      .wmr-nav {
+        backdrop-filter: blur(10px);
+        background: rgba(5, 10, 20, 0.65);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+      .brand__mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.25), transparent 55%),
+          linear-gradient(135deg, rgba(30, 102, 255, 0.95), rgba(0, 225, 255, 0.65));
+        box-shadow: 0 10px 30px rgba(30, 102, 255, 0.25);
+      }
+      .nav-link {
+        color: rgba(255, 255, 255, 0.75);
+        font-weight: 500;
+      }
+      .nav-link:hover,
+      .nav-link:focus {
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .btn-primary {
+        background: linear-gradient(180deg, var(--primary), var(--primary-2));
+        border: 0;
+        box-shadow: 0 10px 30px rgba(30, 102, 255, 0.25);
+      }
+      .btn-primary:hover {
+        filter: brightness(1.02);
+      }
+
+      .crumbs {
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .crumbs a {
+        color: rgba(255, 255, 255, 0.75);
+        text-decoration: none;
+      }
+      .crumbs a:hover {
+        color: rgba(255, 255, 255, 0.92);
+        text-decoration: underline;
+      }
+
+      .page-title {
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .page-subtitle {
+        color: var(--muted);
+        max-width: 62ch;
+      }
+
+      .booking-card {
+        border: 1px solid var(--stroke);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.04));
+        box-shadow:
+          0 30px 80px rgba(0, 0, 0, 0.55),
+          0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+        border-radius: 14px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .section-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(30, 102, 255, 0.14);
+        color: rgba(140, 190, 255, 1);
+        border: 1px solid rgba(30, 102, 255, 0.25);
+      }
+      .section-title {
+        font-weight: 700;
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .form-label {
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 0.85rem;
+      }
+
+      .form-control,
+      .form-select {
+        color: rgba(255, 255, 255, 0.92);
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .form-control:focus,
+      .form-select:focus {
+        border-color: rgba(30, 102, 255, 0.7);
+        box-shadow: 0 0 0 0.2rem rgba(30, 102, 255, 0.18);
+        background-color: rgba(255, 255, 255, 0.06);
+        color: rgba(62, 54, 54, 0.92);
+      }
+
+      .vehicle-choice {
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        border-radius: 12px;
+        padding: 14px 14px;
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        user-select: none;
+        transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+      }
+      .vehicle-choice:hover {
+        transform: translateY(-1px);
+        border-color: rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.055);
+      }
+      .vehicle-choice.is-active {
+        border-color: rgba(30, 102, 255, 0.75);
+        box-shadow: 0 0 0 0.22rem rgba(30, 102, 255, 0.15);
+      }
+      .vehicle-choice input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .vehicle-choice__icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .vehicle-choice__label {
+        font-weight: 600;
+        line-height: 1.1;
+      }
+      .vehicle-choice__sub {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.55);
+      }
+
+      .total-bar {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.035));
+        border-radius: 12px;
+        padding: 16px 16px;
+      }
+      .total-kicker {
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 600;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .total-amount {
+        font-weight: 800;
+        font-size: 1.8rem;
+        letter-spacing: -0.02em;
+      }
+
+      .toast-container {
+        z-index: 1080;
+      }
+    </style>
+  </head>
+
+  <body>
+    <script>
+      // Require user login before booking
+      if (!localStorage.getItem("washmyride_user")) {
+        window.location.replace("login.html?redirect=" + encodeURIComponent("bookings.html"));
+      }
+    </script>
+    <style>
+      /* Navbar (same as index.html) */
+      .nav.nav--page {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(5, 10, 20, 0.72);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+      }
+      .nav__inner {
+        height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-size: 13px;
+        color: #fff;
+        text-decoration: none;
+      }
+      .brand__dot {
+        width: 50px;
+        height: 50px;
+        border-radius: 20%;
+        overflow: hidden;
+        background-color: white;
+        flex: 0 0 auto;
+      }
+      .nav__links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.74);
+      }
+      .nav__link {
+        padding: 10px 10px;
+        border-radius: 10px;
+        transition: background-color 140ms ease, color 140ms ease;
+        color: rgba(255, 255, 255, 0.78);
+        text-decoration: none;
+      }
+      .nav__link:hover {
+        background: rgba(27, 44, 193, 0.656);
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .nav__cta {
+        margin-left: 6px;
+        border-radius: 12px;
+        height: 38px;
+        padding: 0 14px;
+        background: rgba(255, 255, 255, 0.06);
+        display: inline-flex;
+        align-items: center;
+        font-weight: 600;
+        border: 1px solid transparent;
+        color: rgba(255, 255, 255, 0.92);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav__cta:hover {
+        background: rgba(36, 11, 227, 0.729);
+        color: #fff;
+      }
+      .nav__toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .nav__toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+      @media (max-width: 760px) {
+        .nav__toggle {
+          display: inline-flex;
+        }
+        .nav__links {
+          display: none;
+        }
+        .nav__links.is-open {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          width: 100%;
+          padding: 12px 0 18px;
+        }
+        .nav__inner {
+          height: auto;
+          padding: 12px 0;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+
+    <nav class="nav nav--page">
+      <div class="container nav__inner">
+        <a class="brand" href="index.html" aria-label="WashMyRide">
+          <span class="brand__dot" aria-hidden="true">
+            <img
+              src="../images/ChatGPT Image Mar 4, 2026, 11_55_08 AM.png"
+              alt=""
+              style="width: 100%; height: 100%; object-fit: cover; display: block;"
+            />
+          </span>
+          <span class="brand__text">WASHMYRIDE</span>
+        </a>
+
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+
+        <div class="nav__links" role="navigation" aria-label="Primary">
+          <a href="index.html" class="nav__link">Home</a>
+          <a href="services.html" class="nav__link">Services</a>
+          <a href="about.html" class="nav__link">About Us</a>
+          <a href="contact.html" class="nav__link">Support</a>
+          <a href="login.html" class="nav__link">Sign in</a>
+          <a href="register.html" class="nav__link">Register</a>
+          <a class="btn nav__cta" href="bookings.html">Book Now</a>
+        </div>
+      </div>
+    </nav>
+
+    <script>
+      (function () {
+        const toggle = document.querySelector(".nav__toggle");
+        const links = document.querySelector(".nav__links");
+        if (!toggle || !links) return;
+        toggle.addEventListener("click", function () {
+          const open = links.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      })();
+    </script>
+
+    <main class="container py-5">
+      <div class="crumbs mb-2">
+        <a href="index.html">Home</a>
+        <span class="mx-2">›</span>
+        <span style="color: rgba(30, 102, 255, 0.95)">Booking</span>
+      </div>
+
+      <div class="mb-4">
+        <h1 class="page-title mb-1">Book Your Service</h1>
+        <p class="page-subtitle mb-0">
+          Experience the premium touch for your vehicle with our signature detailing.
+        </p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-9 col-xl-8">
+          <div class="booking-card p-4 p-md-4">
+            <form id="bookingForm" class="needs-validation" novalidate>
+              <section class="mb-4">
+                <div class="section-head">
+                  <div class="section-icon" aria-hidden="true"><i class="bi bi-person"></i></div>
+                  <h2 class="section-title">Customer Information</h2>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="fullName">Full Name</label>
+                    <input
+                      id="fullName"
+                      name="fullName"
+                      class="form-control"
+                      type="text"
+                      placeholder="John Doe"
+                      autocomplete="name"
+                      required
+                      minlength="2"
+                    />
+                    <div class="invalid-feedback">Please enter your full name.</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input
+                      id="email"
+                      name="email"
+                      class="form-control"
+                      type="email"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      required
+                    />
+                    <div class="invalid-feedback">Please enter a valid email.</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="phone">Phone Number</label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      class="form-control"
+                      type="tel"
+                      placeholder="+91 000-0000"
+                      autocomplete="tel"
+                      required
+                      pattern="^[+0-9][0-9\s-]{7,}$"
+                    />
+                    <div class="invalid-feedback">Please enter a valid phone number.</div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="mb-4">
+                <div class="section-head">
+                  <div class="section-icon" aria-hidden="true"><i class="bi bi-car-front"></i></div>
+                  <h2 class="section-title">Service Details</h2>
+                </div>
+
+                <div class="mb-3">
+                  <div class="form-label mb-2">Vehicle Type</div>
+                  <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                      <label class="vehicle-choice is-active" data-vehicle="Sedan">
+                        <input type="radio" name="vehicleType" value="Sedan" checked required />
+                        <span class="vehicle-choice__icon" aria-hidden="true"><i class="bi bi-car-front"></i></span>
+                        <span>
+                          <div class="vehicle-choice__label">Sedan</div>
+                          <div class="vehicle-choice__sub">Standard</div>
+                        </span>
+                      </label>
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="vehicle-choice" data-vehicle="SUV">
+                        <input type="radio" name="vehicleType" value="SUV" required />
+                        <span class="vehicle-choice__icon" aria-hidden="true"><i class="bi bi-truck-front"></i></span>
+                        <span>
+                          <div class="vehicle-choice__label">SUV</div>
+                          <div class="vehicle-choice__sub">Spacious</div>
+                        </span>
+                      </label>
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <label class="vehicle-choice" data-vehicle="Luxury">
+                        <input type="radio" name="vehicleType" value="Luxury" required />
+                        <span class="vehicle-choice__icon" aria-hidden="true"><i class="bi bi-gem"></i></span>
+                        <span>
+                          <div class="vehicle-choice__label">Luxury</div>
+                          <div class="vehicle-choice__sub">Premium</div>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="serviceCenter">Service Center</label>
+                    <select id="serviceCenter" name="serviceCenter" class="form-select" required>
+                      <option value="URBAN AUTO CARE" selected>URBAN AUTO CARE</option>
+                      <option value="CITY SHINE HUB">CITY SHINE HUB</option>
+                      <option value="EXPRESS DETAIL STUDIO">EXPRESS DETAIL STUDIO</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a service center.</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="plan">Select Plan</label>
+                    <select id="plan" name="plan" class="form-select" required>
+                      <option value="Basic Wash (Quick Rinse & Exterior Clean)" selected>
+                        Basic Wash (Quick Rinse & Exterior Clean)
+                      </option>
+                      <option value="Gold Wash (Interior + Exterior + Vacuum)">Gold Wash (Interior + Exterior + Vacuum)</option>
+                      <option value="Platinum Detail (Full Detailing + Protection)">Platinum Detail (Full Detailing + Protection)</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a plan.</div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="mb-3">
+                <div class="section-head">
+                  <div class="section-icon" aria-hidden="true"><i class="bi bi-calendar2-week"></i></div>
+                  <h2 class="section-title">Schedule Appointment</h2>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="date">Date</label>
+                    <input id="date" name="date" class="form-control" type="date" required />
+                    <div class="invalid-feedback">Please choose a date.</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label" for="timeSlot">Time Slot</label>
+                    <select id="timeSlot" name="timeSlot" class="form-select" required>
+                      <option value="" selected disabled>--:-- --</option>
+                      <option value="09:00 AM">09:00 AM</option>
+                      <option value="10:30 AM">10:30 AM</option>
+                      <option value="12:00 PM">12:00 PM</option>
+                      <option value="02:00 PM">02:00 PM</option>
+                      <option value="04:00 PM">04:00 PM</option>
+                      <option value="06:30 PM">06:30 PM</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a time slot.</div>
+                  </div>
+                </div>
+              </section>
+
+              <div class="total-bar mt-4">
+                <div class="row align-items-center g-3">
+                  <div class="col-12 col-md-6">
+                    <div class="total-kicker">Estimated Total</div>
+                    <div class="total-amount" id="estimatedTotal" aria-live="polite">₹999</div>
+                  </div>
+                  <div class="col-12 col-md-6 d-flex justify-content-md-end">
+                    <button id="confirmBtn" type="submit" class="btn btn-primary px-4 py-2">
+                      <i class="bi bi-check-circle me-2"></i>
+                      Confirm Booking
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+      <div id="wmrToast" class="toast text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body" id="wmrToastBody">Saved.</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>

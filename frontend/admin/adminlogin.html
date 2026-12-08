@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASHMYRIDE – Admin Console</title>
+    </head>
+<style>
+    body{
+        min-height: 100vh;
+        margin: 0;
+        background-image: url(https://i.pinimg.com/736x/52/18/5a/52185a7990d2170e0e2977ff5782af18.jpg);
+        background-size: cover;
+        backdrop-filter:blur(20px);
+    }
+    .login-page{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        overflow-x: hidden;
+    }
+    .login-wrapper{
+        width: 100%;
+        max-width: 420px;
+    }
+    .login-card{
+        margin-top: 80px;
+        background-color: #0b0b0c;
+        border-radius: 12px;
+        padding: 40px;
+        box-shadow: 0 8px 32px rgba(3, 3, 3, 0.791);
+    }
+    .login-brand{
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 0.08em;
+        text-align: center;
+        margin-bottom: 2px;
+        color: white;
+    }
+    .login-subtitle{
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 50px;
+        color: grey;
+    }
+    .login-form label{
+        display: block;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 6px;
+    }
+    .login-form input{
+        width: 100%;
+        box-sizing: border-box;
+        padding:10px 9px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        font-size: 15px;
+        margin-bottom: 16px;
+    }
+    .login-form input::placeholder {
+        color: rgba(255, 255, 255, 0.45);
+    }
+    .login-form input:focus {
+        outline: none;
+        border-color: #558cec;
+        background: rgba(255, 255, 255, 0.12);
+    }
+    .btn-signin{
+        width: 100%;
+        padding:14px;
+        margin-top: 10px;
+        border-radius:25px;
+        cursor: pointer;
+        background-color: white;
+        transition:background-color 0.3s ease,transform 0.2s ease;
+        border: none;
+        font-weight: bold;
+    }
+    .btn-signin:hover:not(:disabled){
+        background-color: #558cec;
+        transform: translateY(-3px);
+    }
+    .btn-signin:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+    #loginError {
+        color: #f87171;
+        font-size: 13px;
+        margin-top: -8px;
+        margin-bottom: 8px;
+        display: none;
+    }
+</style>
+<body class="login-page">
+    <div class="login-wrapper">
+        <div class="login-card">
+            <h1 class="login-brand">WashMyRide</h1>
+            <p class="login-subtitle">Admin Console</p>
+
+            <form id="adminLoginForm" class="login-form" novalidate>
+                <p id="loginError" role="alert"></p>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="admin@washmyride.com" required autocomplete="email">
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+
+                <button type="submit" id="submitBtn" class="btn-signin">Sign In to Dashboard</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        const API_BASE_URL = "http://localhost:5000/api";
+
+        const form = document.getElementById("adminLoginForm");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const loginError = document.getElementById("loginError");
+        const submitBtn = document.getElementById("submitBtn");
+
+        if (localStorage.getItem("adminSession")) {
+            window.location.replace("admin.html");
+        }
+
+        form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            loginError.style.display = "none";
+            loginError.textContent = "";
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !password) {
+                loginError.textContent = "Please enter email and password.";
+                loginError.style.display = "block";
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Signing in…";
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/admin/login`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email, password }),
+                });
+
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    localStorage.setItem(
+                        "adminSession",
+                        JSON.stringify({ email: data.admin?.email || email, at: Date.now() })
+                    );
+                    window.location.href = "admin.html";
+                } else {
+                    loginError.textContent = data.message || "Invalid login. Please try again.";
+                    loginError.style.display = "block";
+                }
+            } catch (err) {
+                loginError.textContent = "Cannot reach server. Start the backend on port 5000.";
+                loginError.style.display = "block";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Sign In to Dashboard";
+            }
+        });
+    </script>
+</body>
+</html>

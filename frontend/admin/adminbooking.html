@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Bookings Management | WashMyRide</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Fonts & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #1152d4;
+        --bg: #101622;
+        --panel: rgba(255, 255, 255, 0.04);
+        --panel-2: rgba(255, 255, 255, 0.06);
+        --border: rgba(148, 163, 184, 0.25);
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --muted-2: #94a3b8;
+        --shadow: rgba(0, 0, 0, 0.2);
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+        line-height: 1;
+      }
+
+      .glg-header {
+        background: #0f172a;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      .glg-brand-icon {
+        width: 36px;
+        height: 36px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary);
+        color: #fff;
+        border-radius: 0.5rem;
+        font-size: 20px;
+      }
+
+      .glg-brand-title {
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        margin-left: 0.35rem;
+      }
+
+      .glg-nav-link {
+        color: rgba(229, 231, 235, 0.75);
+        text-decoration: none;
+        font-size: 0.9rem;
+        padding: 0.35rem 0;
+      }
+
+      .glg-nav-link:hover {
+        color: #fff;
+      }
+
+      .glg-nav-link.active {
+        color: #fff;
+        border-bottom: 2px solid var(--primary);
+      }
+
+      .glg-search {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 0.6rem;
+        padding: 0.45rem 0.6rem;
+        width: 240px;
+      }
+
+      .glg-search .icon {
+        color: var(--muted-2);
+        font-size: 22px;
+      }
+
+      .glg-search input {
+        border: 0;
+        background: transparent;
+        outline: none;
+        color: #e5e7eb;
+        width: 100%;
+      }
+
+      .glg-search input::placeholder {
+        color: rgba(148, 163, 184, 0.9);
+      }
+
+      .glg-btn-primary {
+        background: var(--primary);
+        border: 1px solid rgba(17, 82, 212, 0.4);
+        color: #fff;
+        font-weight: 700;
+        border-radius: 0.65rem;
+        padding: 0.55rem 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        box-shadow: 0 10px 25px rgba(17, 82, 212, 0.2);
+      }
+
+      .glg-btn-primary:hover {
+        background: #0d45ad;
+        color: #fff;
+      }
+
+      .glg-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 9999px;
+        background: rgba(148, 163, 184, 0.3);
+        border: 2px solid rgba(17, 82, 212, 0.15);
+        overflow: hidden;
+        flex: 0 0 auto;
+      }
+
+      .glg-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .glg-section-title {
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.25rem;
+      }
+
+      .glg-subtitle {
+        color: rgba(229, 231, 235, 0.65);
+        margin-bottom: 0;
+      }
+
+      .glg-panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 0.85rem;
+      }
+
+      .glg-stat-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        padding: 1rem;
+      }
+
+      .glg-stat-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: rgba(148, 163, 184, 0.95);
+        font-weight: 700;
+      }
+
+      .glg-stat-icon {
+        font-size: 22px;
+      }
+
+      .glg-stat-value {
+        font-size: 1.75rem;
+        font-weight: 900;
+        margin-top: 0.35rem;
+      }
+
+      .glg-stat-trend {
+        margin-top: 0.25rem;
+        font-size: 0.8rem;
+        color: rgba(16, 185, 129, 0.95);
+      }
+
+      .glg-filters-wrap {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 0.9rem 0.9rem 0 0;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+      }
+      .customgap{
+        gap: 40px;
+      }
+
+      @media (min-width: 992px) {
+        .glg-filters-wrap {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+
+      .glg-filter-btn {
+        border-radius: 0.65rem;
+        font-size: 0.9rem;
+        font-weight: 700;
+        padding: 0.5rem 0.85rem;
+      }
+
+      .glg-filter-btn.glg-filter-active {
+        background: rgba(17, 82, 212, 0.12);
+        color: var(--primary);
+        border: 1px solid rgba(17, 82, 212, 0.25);
+      }
+
+      .glg-table-wrap {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-top: 0;
+        border-radius: 0 0 0.9rem 0.9rem;
+    
+      }
+
+      .glg-table {
+        color: rgba(229, 231, 235, 0.95);
+        width: 100%;
+      }
+
+      .glg-table thead th {
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        color: rgba(148, 163, 184, 0.95);
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        font-weight: 800;
+        padding: 2rem 1rem;
+      }
+
+      .glg-table tbody td {
+        padding: 1rem 1rem;
+        vertical-align: middle;
+        border-top: 1px solid rgba(148, 163, 184, 0.12);
+      }
+
+      .glg-row-hover:hover {
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .glg-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.7rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .glg-badge.pending {
+        background: rgba(245, 158, 11, 0.13);
+        border-color: rgba(245, 158, 11, 0.35);
+        color: #fbbf24;
+      }
+
+      .glg-badge.approved {
+        background: rgba(16, 185, 129, 0.13);
+        border-color: rgba(16, 185, 129, 0.35);
+        color: #34d399;
+      }
+
+      .glg-badge.cancelled {
+        background: rgba(244, 63, 94, 0.13);
+        border-color: rgba(244, 63, 94, 0.35);
+        color: #fb7185;
+      }
+
+      .glg-plan-badge {
+        background: rgba(17, 82, 212, 0.12);
+        border: 1px solid rgba(17, 82, 212, 0.25);
+        color: #7ab6ff;
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 0.25rem 0.7rem;
+        border-radius: 9999px;
+        display: inline-flex;
+      }
+
+      .glg-plan-badge.indigo {
+        background: rgba(79, 70, 229, 0.12);
+        border-color: rgba(79, 70, 229, 0.25);
+        color: #a5b4fc;
+      }
+
+      .glg-plan-badge.rose {
+        background: rgba(244, 63, 94, 0.12);
+        border-color: rgba(244, 63, 94, 0.25);
+        color: #fda4af;
+      }
+
+      .glg-plan-badge.amber {
+        background: rgba(245, 158, 11, 0.12);
+        border-color: rgba(245, 158, 11, 0.25);
+        color: #fcd34d;
+      }
+
+      .glg-icon-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 0.7rem;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        background: transparent;
+        color: rgba(229, 231, 235, 0.7);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .glg-icon-btn:hover {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(148, 163, 184, 0.35);
+        color: rgba(229, 231, 235, 0.95);
+      }
+
+      .glg-pill-btn {
+        border-radius: 0.65rem;
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        background: transparent;
+        color: rgba(148, 163, 184, 0.95);
+        font-weight: 800;
+        padding: 0.35rem 0.7rem;
+        font-size: 0.8rem;
+      }
+
+      .glg-pill-btn:hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: #fff;
+      }
+
+      .glg-action-btn {
+        border-radius: 0.55rem;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: transparent;
+        color: rgba(229, 231, 235, 0.86);
+        font-size: 0.78rem;
+        font-weight: 800;
+        padding: 0.35rem 0.6rem;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .glg-action-btn.approve {
+        border-color: rgba(16, 185, 129, 0.35);
+        color: #34d399;
+      }
+
+      .glg-action-btn.cancel {
+        border-color: rgba(244, 63, 94, 0.35);
+        color: #fb7185;
+      }
+
+      .glg-action-btn.approve:hover:not(:disabled) {
+        background: rgba(16, 185, 129, 0.12);
+      }
+
+      .glg-action-btn.cancel:hover:not(:disabled) {
+        background: rgba(244, 63, 94, 0.12);
+      }
+
+      .glg-action-btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      .glg-pagination {
+        color: rgba(148, 163, 184, 0.9);
+        font-weight: 700;
+      }
+
+      .glg-pagination .glg-page-btn {
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        background: transparent;
+        color: rgba(148, 163, 184, 0.95);
+        border-radius: 0.7rem;
+        padding: 0.35rem 0.65rem;
+      }
+
+      .glg-pagination .glg-page-btn:hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: #fff;
+      }
+
+      .glg-pagination .glg-page-btn.active {
+        background: var(--primary);
+        border-color: rgba(17, 82, 212, 0.55);
+        color: #fff;
+      }
+
+      footer {
+        border-top: 1px solid rgba(148, 163, 184, 0.2);
+        background: rgba(255, 255, 255, 0.02);
+        color: rgba(229, 231, 235, 0.7);
+      }
+
+      footer a {
+        color: rgba(229, 231, 235, 0.65);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        color: #fff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <script>
+      if (!localStorage.getItem("adminSession")) {
+        window.location.replace("../user/login.html");
+      }
+    </script>
+    <header class="glg-header">
+      <div class="container-fluid px-4 px-xl-5 py-3">
+        <div class="d-flex align-items-center justify-content-between">
+          <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <span class="glg-brand-icon material-symbols-outlined">local_car_wash</span>
+              <div class="glg-brand-title">WashMyRide</div>
+            </div>
+
+            <nav class="d-none d-xl-flex customgap align-items-center">
+              <a class="glg-nav-link" href="admin.html">Dashboard</a>
+              <a class="glg-nav-link active" href="adminbooking.html">Bookings</a>
+              <a class="glg-nav-link" href="centers.html">Services</a>
+            </nav>
+          </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container-fluid px-4 px-xl-5 py-5">
+      <div class="row g-4 align-items-start">
+        <div class="col-12">
+          <div class="d-flex flex-column flex-md-row md:flex-row gap-4 justify-content-between align-items-md-end">
+            <div>
+              <div class="glg-section-title h1 mb-2">Bookings Management</div>
+              <p class="glg-subtitle mb-0">
+                Monitor and handle all vehicle wash schedules from one central dashboard.
+              </p>
+            </div>
+            <div class="d-flex gap-2">
+              
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="row g-3">
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="glg-stat-card">
+                <div class="d-flex align-items-center justify-content-between mb-2 margin-top: 0.25rem;">
+                  <div class="glg-stat-label">Total Bookings</div>
+                  <span class="material-symbols-outlined glg-stat-icon" style="color: var(--primary);">assessment</span>
+                </div>
+                <div id="totalBookingsStat" class="glg-stat-value">-</div>
+              </div>
+            </div>
+
+
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="glg-stat-card">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <div class="glg-stat-label">Avg. Time</div>
+                  <span class="material-symbols-outlined glg-stat-icon" style="color: rgba(148, 163, 184, 0.95);">schedule</span>
+                </div>
+                <div class="glg-stat-value">45 min</div>
+                <div class="glg-subtitle" style="color: rgba(229, 231, 235, 0.6);">
+                </div>
+              </div>
+            </div>
+          </div></div>
+
+        <div class="col-12">
+          <!-- Filters & Search -->
+          <div class="glg-filters-wrap">
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="glg-filter-btn glg-filter-active">All Bookings</button></div>
+
+            <div class="glg-search" style="width: 320px;">
+              <span class="material-symbols-outlined icon me-2">search</span>
+              <input id="bookingSearch" type="text" placeholder="Search by customer, email, service, date..." />
+            </div>
+          </div>
+
+          <!-- Table Container -->
+          <div class="glg-table-wrap">
+            <div class="table-responsive">
+              <table class="table glg-table table-hover align-middle mb-0" style="min-width: 1000px;">
+                <thead>
+                  <tr>
+                    <th scope="col">Booking ID</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Service</th>
+                    <th scope="col">Date &amp; Time</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bookingsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-4">
+      <div class="container-fluid px-4 px-xl-5">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+          <div class="small" style="color: rgba(229, 231, 235, 0.65);">
+            © 2026 WashMyRide | Admin. All rights reserved.
+          </div>
+          <div class="d-flex gap-4">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Support Center</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const API_BASE_URL = "http://localhost:5000/api";
+
+      const escapeHtml = (value) =>
+        String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+
+      const initials = (name) => {
+        const parts = String(name ?? "").trim().split(/\s+/).filter(Boolean);
+        const a = parts[0]?.[0] ?? "?";
+        const b = parts.length > 1 ? parts[parts.length - 1][0] : "";
+        return (a + b).toUpperCase();
+      };
+
+      const statusClass = (status) => {
+        const s = String(status ?? "").toLowerCase();
+        if (s.includes("approve") || s.includes("confirm")) return "approved";
+        if (s.includes("cancel") || s.includes("reject")) return "cancelled";
+        return "pending";
+      };
+
+      let allBookings = [];
+
+      const renderBookings = (list) => {
+        const tbody = document.getElementById("bookingsTbody");
+        if (!tbody) return;
+
+        if (!list.length) {
+          tbody.innerHTML =
+            '<tr><td colspan="6" style="color: rgba(148, 163, 184, 0.95); padding: 1.2rem 1rem;">No bookings found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = list
+          .map((b) => {
+            const id = b._id ? String(b._id) : "";
+            const shortId = id ? `#${id.slice(-6).toUpperCase()}` : "#-";
+            const name = b.name || "Unknown";
+            const email = b.email || "";
+            const service = b.service || "-";
+            const dateTime = `${b.date || "-"} ${b.time || ""}`.trim();
+            const status = b.status || "Pending";
+            const normalizedStatus = statusClass(status);
+            const isApproved = normalizedStatus === "approved";
+            const isCancelled = normalizedStatus === "cancelled";
+
+            return `
+              <tr class="glg-row-hover">
+                <td class="text-primary fw-semibold" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;">
+                  ${escapeHtml(shortId)}
+                </td>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <div
+                      class="d-flex align-items-center justify-content-center rounded-circle fw-bold"
+                      style="width: 34px; height: 34px; background: rgba(99, 102, 241, 0.18); color: #a5b4fc;"
+                    >
+                      ${escapeHtml(initials(name))}
+                    </div>
+                    <div>
+                      <div class="fw-semibold">${escapeHtml(name)}</div>
+                      <div class="small" style="color: rgba(61, 119, 236, 0.727);">${escapeHtml(email)}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="glg-plan-badge">${escapeHtml(service)}</span>
+                </td>
+                <td>
+                  <div class="small" style="color: rgba(229, 231, 235, 0.75); font-weight: 700;">${escapeHtml(
+                    b.date || "-"
+                  )}</div>
+                  <div class="small" style="color: rgba(229, 231, 235, 0.55);">${escapeHtml(b.time || "")}</div>
+                </td>
+                <td>
+                  <span class="glg-badge ${escapeHtml(normalizedStatus)}">${escapeHtml(status)}</span>
+                </td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <button
+                      type="button"
+                      class="glg-action-btn approve"
+                      data-booking-id="${escapeHtml(id)}"
+                      data-status="Approved"
+                      ${!id || isApproved ? "disabled" : ""}
+                    >
+                      Approve
+                    </button>
+                    <button
+                      type="button"
+                      class="glg-action-btn cancel"
+                      data-booking-id="${escapeHtml(id)}"
+                      data-status="Cancelled"
+                      ${!id || isCancelled ? "disabled" : ""}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      };
+
+      const loadBookings = async () => {
+        try {
+          const res = await fetch(`${API_BASE_URL}/bookings`);
+          const data = await res.json();
+          if (!res.ok || !data || data.success !== true) {
+            throw new Error(data?.message || "Failed to fetch bookings");
+          }
+          allBookings = Array.isArray(data.data) ? data.data : [];
+          const totalEl = document.getElementById("totalBookingsStat");
+          if (totalEl) totalEl.textContent = String(data.count ?? allBookings.length);
+          renderBookings(allBookings);
+        } catch (err) {
+          console.error(err);
+          renderBookings([]);
+          const totalEl = document.getElementById("totalBookingsStat");
+          if (totalEl) totalEl.textContent = "-";
+        }
+      };
+
+      const applySearch = () => {
+        const q = String(document.getElementById("bookingSearch")?.value ?? "")
+          .trim()
+          .toLowerCase();
+        if (!q) return renderBookings(allBookings);
+
+        const filtered = allBookings.filter((b) => {
+          const hay = [
+            b._id,
+            b.name,
+            b.email,
+            b.service,
+            b.date,
+            b.time,
+            b.status,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return hay.includes(q);
+        });
+        renderBookings(filtered);
+      };
+
+      const updateBookingStatus = async (bookingId, status) => {
+        if (!bookingId) return;
+
+        try {
+          const res = await fetch(`${API_BASE_URL}/bookings/${encodeURIComponent(bookingId)}`, {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ status }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data || data.success !== true) {
+            throw new Error(data?.message || "Failed to update booking");
+          }
+
+          const updatedBooking = data.data;
+          allBookings = allBookings.map((booking) =>
+            booking._id === bookingId ? updatedBooking : booking
+          );
+          applySearch();
+        } catch (err) {
+          console.error(err);
+          alert(err.message || "Failed to update booking status");
+        }
+      };
+
+      document.getElementById("bookingSearch")?.addEventListener("input", applySearch);
+      document.getElementById("bookingsTbody")?.addEventListener("click", async (event) => {
+        const button = event.target.closest("[data-booking-id][data-status]");
+        if (!button) return;
+
+        button.disabled = true;
+        await updateBookingStatus(button.dataset.bookingId, button.dataset.status);
+        if (document.body.contains(button)) button.disabled = false;
+      });
+
+      loadBookings();
+      // Keep it fresh as users create new bookings.
+      setInterval(loadBookings, 10000);
+    </script>
+  </body>
+</html>

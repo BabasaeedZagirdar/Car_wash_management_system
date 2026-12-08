@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "error-container": "#450a0a",
+            "inverse-primary": "#3b82f6",
+            "surface-tint": "#1152d4",
+            "tertiary": "#f59e0b",
+            "on-primary": "#ffffff",
+            "secondary": "#64748b",
+            "on-tertiary-fixed-variant": "#b45309",
+            "on-primary-fixed": "#1e3a8a",
+            "surface-container-lowest": "#080c14",
+            "primary-fixed-dim": "#bfdbfe",
+            "error": "#ef4444",
+            "on-surface-variant": "#94a3b8",
+            "surface-container-high": "#1e2636",
+            "primary-fixed": "#dbeafe",
+            "on-surface": "#f8fafc",
+            "background": "#101622",
+            "surface": "#101622",
+            "surface-container-low": "#0e131d",
+            "inverse-on-surface": "#0f172a",
+            "on-error": "#ffffff",
+            "on-secondary-fixed-variant": "#334155",
+            "on-tertiary-container": "#fef3c7",
+            "secondary-container": "#1e293b",
+            "on-secondary-fixed": "#0f172a",
+            "primary-container": "#1e293b",
+            "on-background": "#f8fafc",
+            "tertiary-container": "#451a03",
+            "on-primary-container": "#dbeafe",
+            "inverse-surface": "#f1f5f9",
+            "surface-variant": "#1e293b",
+            "outline-variant": "#1e293b",
+            "tertiary-fixed": "#fef3c7",
+            "on-secondary": "#ffffff",
+            "outline": "#334155",
+            "on-error-container": "#fee2e2",
+            "secondary-fixed-dim": "#cbd5e1",
+            "secondary-fixed": "#e2e8f0",
+            "on-tertiary-fixed": "#451a03",
+            "surface-container-highest": "#283145",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#141b29",
+            "on-primary-fixed-variant": "#1d4ed8",
+            "tertiary-fixed-dim": "#fde68a",
+            "primary": "#1152d4",
+            "on-secondary-container": "#cbd5e1",
+            "surface-dim": "#0c111a",
+            "surface-bright": "#1a2130"
+          },
+          fontFamily: {
+            "headline": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #101622;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="antialiased">
+<script>
+  if (!localStorage.getItem("adminSession")) {
+    window.location.replace("../user/login.html");
+  }
+</script>
+<!-- SideNavBar Anchor -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col bg-[#141b29] h-screen w-64 border-r border-[#1e2636]/50 font-['Inter'] antialiased text-sm font-medium tracking-tight">
+<div class="p-6">
+<h1 class="text-xl font-extrabold tracking-tighter text-white">WashMyRide</h1>
+<p class="text-[10px] uppercase tracking-[0.1em] font-bold text-slate-500 mt-1">Admin Console</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-[#1152d4]/10 text-[#1152d4] border-r-2 border-[#1152d4] transition-transform active:scale-[0.98]" href="admin.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+        Dashboard
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-[#1e2636] hover:text-white transition-all duration-200 active:scale-[0.98]" href="adminbooking.html">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+        Bookings
+      </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-[#1e2636] hover:text-white transition-all duration-200 active:scale-[0.98]" href="centers.html">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+        Centers
+      </a>
+</nav>
+
+<a id="adminLogout" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-[#1e2636] hover:text-white transition-all duration-200" href="../user/login.html">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+        Logout
+      </a>
+</div>
+</aside>
+<!-- TopAppBar Anchor -->
+<header class="fixed top-0 right-0 left-64 h-16 px-8 flex items-center justify-between z-30 bg-[#101622]/50 backdrop-blur-md border-b border-[#1e2636]/50">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">search</span>
+<input class="w-full bg-surface-container-high border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-[#1152d4] transition-all text-on-surface" placeholder="Search data points..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-px bg-[#1e2636]/50"></div>
+<div class="flex items-center gap-3">
+<img alt="Admin Avatar" class="w-8 h-8 rounded-full border border-[#1e2636]" data-alt="professional portrait of a high-tech corporate admin avatar in a clean minimalist circle frame" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmBKO8s7RRKyIqU2PeuD-1wGQABGL4qPKZ8mNj3jgrBxi1XtnOP8hp6sDIZ04Kx1SwbkR0I5YH4k8Mc2Lvc15m2IJKoIQlZMbFC39NnGB4EluF-IJeAnxJJG1Qi6WfFUuHsIT_CzcGl4LQEooKIDgveyI0-7U_ZkCIkRqZVlkOdMLMXy69o57XTstVB61uCrv2YepG1smOR7POqLcxh-ifzRc2ShU-jZLHbKEa6oqBRyUIC_meBYwKMJzarOrVjdWvaQ8DWJwQmXh_"/>
+<div class="hidden lg:block">
+<p class="text-[10px] uppercase tracking-[0.1em] font-bold text-slate-400">System Admin</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pl-64 pt-16 min-h-screen">
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="mb-10">
+<h2 class="text-[30px] font-extrabold tracking-tight text-white font-headline">Dashboard Overview</h2>
+<p class="text-on-surface-variant mt-2 font-medium">Real-time operational metrics across all locations.</p>
+</div>
+<!-- Prominent Grid of Metric Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Total Bookings Card -->
+<div class="bg-surface-container p-8 rounded-xl border border-outline-variant/50 relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="calendar_month" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+</div>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-[0.1em] font-bold text-slate-500">Total Bookings</p>
+<h3 id="totalBookings" class="text-4xl font-extrabold mt-1 text-on-surface">-</h3>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-8xl" data-icon="calendar_month">calendar_month</span>
+</div>
+</div>
+<!-- Total Enquiries Card -->
+<div class="bg-surface-container p-8 rounded-xl border border-outline-variant/50 relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-tertiary/10 text-tertiary">
+<span class="material-symbols-outlined text-2xl" data-icon="chat_bubble" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+</div>
+
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-[0.1em] font-bold text-slate-500">Total Enquiries</p>
+<h3 id="totalEnquiries" class="text-4xl font-extrabold mt-1 text-on-surface">-</h3>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-8xl" data-icon="chat_bubble">chat_bubble</span>
+</div>
+</div>
+<!-- Total Centers Card -->
+<div class="bg-surface-container p-8 rounded-xl border border-outline-variant/50 relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 rounded-lg bg-[#64748b]/10 text-secondary">
+<span class="material-symbols-outlined text-2xl" data-icon="storefront" style="font-variation-settings: 'FILL' 1;">storefront</span>
+</div>
+<div class="flex items-center gap-1 px-2 py-1 rounded-full bg-slate-500/10 text-slate-500 text-[10px] font-bold tracking-wider uppercase">
+<span class="material-symbols-outlined text-xs">remove</span>
+              Centers
+            </div>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-[0.1em] font-bold text-slate-500">Total Centers</p>
+<h3 id="totalCenters" class="text-4xl font-extrabold mt-1 text-on-surface">-</h3>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-8xl" data-icon="storefront">storefront</span>
+</div>
+</div>
+</div>
+<!-- Decorative Background Texture -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-20">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-tertiary/10 blur-[120px] rounded-full"></div>
+</div>
+</div>
+</main>
+<script>
+  document.getElementById("adminLogout").addEventListener("click", function (e) {
+    e.preventDefault();
+    localStorage.removeItem("adminSession");
+    window.location.href = "../user/login.html";
+  });
+
+  const API_BASE_URL = "http://localhost:5000/api";
+
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+
+  const fetchCount = async (path) => {
+    const res = await fetch(`${API_BASE_URL}${path}`);
+    const data = await res.json();
+    if (!res.ok || !data || data.success !== true) {
+      throw new Error(data?.message || "Failed to fetch");
+    }
+    return typeof data.count === "number" ? data.count : (Array.isArray(data.data) ? data.data.length : 0);
+  };
+
+  const refreshDashboardCounts = async () => {
+    try {
+      const [bookings, enquiries, centers] = await Promise.all([
+        fetchCount("/bookings"),
+        fetchCount("/enquiries"),
+        fetchCount("/centers"),
+      ]);
+
+      setText("totalBookings", bookings.toLocaleString());
+      setText("totalEnquiries", enquiries.toLocaleString());
+      setText("totalCenters", centers.toLocaleString());
+    } catch (err) {
+      // Keep prior values; set placeholders if never loaded.
+      if (document.getElementById("totalBookings")?.textContent === "-") {
+        setText("totalBookings", "-");
+        setText("totalEnquiries", "-");
+        setText("totalCenters", "-");
+      }
+      console.error(err);
+    }
+  };
+
+  refreshDashboardCounts();
+  // Light polling so totals update after new booking/enquiry/center.
+  setInterval(refreshDashboardCounts, 10000);
+</script>
+</body></html>

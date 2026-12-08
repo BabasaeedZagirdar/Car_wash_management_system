@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - WashMyRide</title>
+    <link rel="stylesheet" href="../css/contact.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    >
+</head>
+<body>
+    <style>
+      /* Navbar (same as index.html) */
+      .nav.nav--page {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(5, 10, 20, 0.72);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(12px);
+      }
+      .nav__inner {
+        height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-size: 13px;
+        color: #fff;
+        text-decoration: none;
+      }
+      .brand__dot {
+        width: 50px;
+        height: 50px;
+        border-radius: 20%;
+        overflow: hidden;
+        background-color: white;
+        flex: 0 0 auto;
+      }
+      .nav__links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.74);
+      }
+      .nav__link {
+        padding: 10px 10px;
+        border-radius: 10px;
+        transition: background-color 140ms ease, color 140ms ease;
+        color: rgba(255, 255, 255, 0.78);
+        text-decoration: none;
+      }
+      .nav__link:hover {
+        background: rgba(27, 44, 193, 0.656);
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .nav__cta {
+        margin-left: 6px;
+        border-radius: 12px;
+        height: 38px;
+        padding: 0 14px;
+        background: rgba(255, 255, 255, 0.06);
+        display: inline-flex;
+        align-items: center;
+        font-weight: 600;
+        border: 1px solid transparent;
+        color: rgba(255, 255, 255, 0.92);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .nav__cta:hover {
+        background: rgba(36, 11, 227, 0.729);
+        color: #fff;
+      }
+      .nav__toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .nav__toggle span {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.78);
+      }
+      @media (max-width: 760px) {
+        .nav__toggle {
+          display: inline-flex;
+        }
+        .nav__links {
+          display: none;
+        }
+        .nav__links.is-open {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          width: 100%;
+          padding: 12px 0 18px;
+        }
+        .nav__inner {
+          height: auto;
+          padding: 12px 0;
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+
+    <nav class="nav nav--page">
+      <div class="container nav__inner">
+        <a class="brand" href="index.html" aria-label="WashMyRide">
+          <span class="brand__dot" aria-hidden="true">
+            <img
+              src="../images/ChatGPT Image Mar 4, 2026, 11_55_08 AM.png"
+              alt=""
+              style="width: 100%; height: 100%; object-fit: cover; display: block;"
+            />
+          </span>
+          <span class="brand__text">WASHMYRIDE</span>
+        </a>
+
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+
+        <div class="nav__links" role="navigation" aria-label="Primary">
+          <a href="index.html" class="nav__link">Home</a>
+          <a href="services.html" class="nav__link">Services</a>
+          <a href="about.html" class="nav__link">About Us</a>
+          <a href="contact.html" class="nav__link">Support</a>
+          <a href="login.html" class="nav__link">Sign in</a>
+          <a href="register.html" class="nav__link">Register</a>
+          <a class="btn nav__cta" href="bookings.html">Book Now</a>
+        </div>
+      </div>
+    </nav>
+
+    <script>
+      (function () {
+        const toggle = document.querySelector(".nav__toggle");
+        const links = document.querySelector(".nav__links");
+        if (!toggle || !links) return;
+        toggle.addEventListener("click", function () {
+          const open = links.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      })();
+    </script>
+    <section class="contact">
+
+<div class="container">
+
+<div class="left">
+
+<h1>Get in Touch</h1>
+
+<p>We would love to hear from you! Whether you have questions about our car washing services, need help with booking, our team is always ready to assist you.</p>
+
+<form id="enquiryForm">
+<label style="font-family: Verdana, sans-serif;" for="enquiryName">Name</label>
+<input id="enquiryName" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
+<label style="font-family: Verdana, sans-serif;" for="enquiryEmail">Email</label>
+<input id="enquiryEmail" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+<label style="font-family: Verdana, sans-serif;" for="enquiryMessage">Message</label>
+<textarea id="enquiryMessage" name="message" placeholder="How can we help you?" required></textarea>
+
+<button type="submit">Send Message</button>
+</form>
+<p id="enquiryStatus" role="status" aria-live="polite" style="font-family: Verdana, sans-serif; margin-top: 10px;"></p>
+
+</div>
+
+
+<div class="right">
+
+<div class="box">
+<i class="fa-solid fa-envelope"></i>
+<h3>Email Us</h3>
+<p>Our friendly team is here to help.</p>
+<a href="mailto:itzsaeed046@gmail.com">itzsaeed046@gmail.com</a>
+</div>
+
+<div class="box">
+<i class="fa-solid fa-location-dot"></i>
+<h3>Office</h3>
+<p>Come say hello at our HQ.</p>
+<a href="#">Vijayapura, Karnataka</a>
+</div>
+
+<div class="box">
+<i class="fa-solid fa-phone"></i>
+<h3>Phone</h3>
+<p>Mon-Fri from 8am to 5pm.</p>
+<a href="#">+91 (555) 000-000</a>
+</div>
+
+<div class="box">
+<i class="fa-solid fa-comment"></i>
+<h3>Live Chat</h3>
+<p>Average response: 2 mins.</p>
+<a href="#">Start chatting now</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script src="../js/contact.js"></script>
+<script src="../js/auth.js"></script>
+</body>
+</html>

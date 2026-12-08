@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WashMyRide — Premium Car Washing Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="home">
+      <div class="hero__carousel" aria-hidden="true">
+        <div class="hero__slide hero__slide--1"></div>
+        <div class="hero__slide hero__slide--2"></div>
+        <div class="hero__slide hero__slide--3"></div>
+      </div>
+      <nav class="nav">
+        <div class="container nav__inner">
+          <a class="brand" href="index.html" aria-label="WashMyRide">
+            <span class="brand__dot" aria-hidden="true">
+              <img
+                src="../images/ChatGPT Image Mar 4, 2026, 11_55_08 AM.png"
+                alt=""
+                style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 999px;"
+              />
+            </span>
+            <span class="brand__text">WASHMYRIDE</span>
+          </a>
+
+          <button class="nav__toggle" type="button" aria-label="Open menu">
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+          </button>
+
+          <div class="nav__links" role="navigation" aria-label="Primary">
+            <a href="index.html" class="nav__link">Home</a>
+            <a href="services.html" class="nav__link">Services</a>
+            <a href="#plans" class="nav__link">Plans</a>
+            <a href="about.html" class="nav__link">About Us</a>
+            <a href="login.html" class="nav__link">Sign in</a>
+            <a href="register.html" class="nav__link">Register</a>
+            <a class="btn btn--ghost nav__cta" href="bookings.html">Book Now</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="container hero__content">
+        <div class="hero__copy">
+          <h1 class="hero__title">
+            Premium <span class="accent">Car</span><br/>
+            Washing Services
+          </h1>
+          <p class="hero__subtitle">
+            Book professional cleaning near you with fast scheduling, premium products, and a spotless finish.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="bookings.html">Book Now</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section section--plans" id="plans">
+        <div class="container">
+          <div class="section__head">
+            <p class="section__eyebrow">OUR PRICING</p>
+            <h2 class="section__title">Featured Washing Plans</h2>
+          </div>
+
+          <div class="grid grid--plans">
+            <article class="plan plan--basic">
+              <header class="plan__head">
+                <h3 class="plan__name">Basic</h3>
+                <p class="plan__price">
+                  <span class="plan__currency">₹</span>199 <span class="plan__per">/ wash</span>
+                </p>
+              </header>
+
+              <ul class="plan__list">
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  Exterior Only Wash
+                </li>
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  Dashboard Wipe
+                </li>
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  Entry Car Cleaning
+                </li>
+              </ul>
+
+              <a class="btn btn--outline plan__btn" href="#services">Select Basic</a>
+            </article>
+
+            <article class="plan plan--popular" aria-label="Gold plan, most popular">
+              <div class="plan__badge">MOST POPULAR</div>
+              <header class="plan__head">
+                <h3 class="plan__name">Gold</h3>
+                <p class="plan__price">
+                  <span class="plan__currency">₹</span>399 <span class="plan__per">/ wash</span>
+                </p>
+              </header>
+
+              <ul class="plan__list">
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  All Basic Features
+                </li>
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  Interior Vaccum Cleaning
+                </li>
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  Door Cleaning &amp; Drying
+                </li>
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  Window Cleaning
+                </li>
+              </ul>
+
+              <a class="btn btn--primary plan__btn" href="#services">Select Gold</a>
+            </article>
+
+            <article class="plan plan--platinum">
+              <header class="plan__head">
+                <h3 class="plan__name">Platinum</h3>
+                <p class="plan__price">
+                  <span class="plan__currency">₹</span>999 <span class="plan__per">/ wash</span>
+                </p>
+              </header>
+
+              <ul class="plan__list">
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  All Gold Features
+                </li>
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  Foam Wash
+                </li>
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  Tire Shine
+                </li>
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  Interior Shampoo
+                </li>
+                <li class="plan__item">
+                  <span class="icon icon--check" aria-hidden="true"></span>
+                  Engine Bay Detailing
+                </li>
+              </ul>
+
+              <a class="btn btn--outline plan__btn" href="#services">Select Platinum</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--why" id="about">
+        <div class="container why">
+          <div class="why__copy">
+            <p class="section__eyebrow">OUR ADVANTAGE</p>
+            <h2 class="section__title section__title--left">Why Choose WashMyRide</h2>
+            <p class="why__text">
+              With trusted professionals, premium products, and modern scheduling, we deliver a showroom finish
+              without the hassle.
+            </p>
+          </div>
+
+          <div class="grid grid--features">
+            <article class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 2l2.5 6.7L22 9l-5.7 4 2.1 7L12 16.8 5.6 20l2.1-7L2 9l7.5-.3L12 2z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title">Premium Quality</h3>
+              <p class="feature__desc">Top-grade shampoos and microfiber tools for a swirl-free, glossy finish.</p>
+            </article>
+
+            <article class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 13h7l-2 8 11-12h-7l2-8L4 13z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title">Lightning Speed</h3>
+              <p class="feature__desc">Efficient processes deliver a clean car faster—without cutting corners.</p>
+            </article>
+
+            <article class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 2c4.4 4 6.6 7.5 6.6 11A6.6 6.6 0 1 1 5.4 13C5.4 9.5 7.6 6 12 2z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title">Eco-Friendly</h3>
+              <p class="feature__desc">Low-water methods and safe solutions help protect your car and the planet.</p>
+            </article>
+
+            <article class="feature">
+              <div class="feature__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M7 3v3M17 3v3M4 8h16M6 11h4M6 15h4M6 19h4M12 11h6M12 15h6M12 19h6"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <h3 class="feature__title">Easy Scheduling</h3>
+              <p class="feature__desc">Pick a slot in minutes and track your booking—simple, clear, and quick.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="services">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <div class="brand brand--footer">
+            <span class="brand__dot" aria-hidden="true">
+              <img src="https://i.pinimg.com/736x/92/87/df/9287dff6077d377daf811a89d794bfdd.jpg" alt="">
+            </span>
+            <span class="brand__text">WASHMYRIDE</span>
+          </div>
+          <p class="footer__text">
+            Premium car wash service built for convenience—clean results with modern booking.
+          </p>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Services</h4>
+          <a class="footer__link" href="#plans">Exterior Wash</a>
+          <a class="footer__link" href="#plans">Interior Cleaning</a>
+          <a class="footer__link" href="#plans">Full Detailing</a>
+        </div>
+
+        <div class="footer__col">
+          <h4 class="footer__title">Company</h4>
+          <a class="footer__link" href="about.html">About Us</a>
+          <a class="footer__link" href="#plans">Careers</a>
+          <a class="footer__link" href="index.html">Contact</a>
+        </div>
+      </div>
+
+      <div class="container footer__bottom">
+        <p class="footer__copyright">© 2026 WashMyRide. All rights reserved.</p>
+      </div>
+    </footer>
+    <script src="../js/auth.js"></script>
+  </body>
+</html>
